@@ -1,0 +1,47 @@
+#!/bin/bash 
+
+package=htop 
+
+sudo pacman -S $package 
+
+echo "The exit for the package install is: $?" 
+
+
+package=htop 
+
+sudo pacman -S $package 
+
+if [ $? eq 0 ] 
+then 
+	echo "The installation of $package was successful." 
+	which $package
+else
+	echo "The installation of $package was unsuccessful." 
+fi 
+
+echo $? 
+
+########################
+#Alternatively we can write something like this ; 
+########################
+# ">>" , redirect the output into a file , stands for "append" . Appends the output of the command and sends it to the give file. 
+#
+
+package=htop 
+
+sudo pacman -S $package >> package_install_results.log  
+
+if [ $? eq 0 ] 
+then 
+	echo "The installation of $package was successful." 
+	echo "The command is available here:" 
+	which $package
+else
+	echo "$package failed to install." >> packag_install_failure.log 
+
+fi 
+
+
+
+ 
+

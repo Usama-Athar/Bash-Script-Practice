@@ -1,0 +1,91 @@
+#!/bin/bash 
+
+directory=/etc
+
+if [ -d $directory ] 
+then 
+	echo "The directory $directory exists." 
+else 
+	echo "The directory $directory does not exist." 
+fi 
+
+echo "The exit code for this script run is" $?
+
+#The output was "The exit code for this script run was 0, but that was
+#not right 
+
+#!/bin/bash 
+
+directory=/notexist 
+
+if [ -d $directory ] 
+then 
+	echo "The directory $directory exists." 
+else 
+	echo "The directory $directory does not exist." 
+fi 
+
+echo "The exit code for this script run is" $?
+
+#The output for this script run is 0.
+#However , this is not right ? 
+
+
+#!/bin/bash 
+
+directory=/notexist 
+
+if [ -d $directory ] 
+then 
+	echo $? 
+	echo "The directory $directory exists." 
+else 
+	echo $? 
+	echo "The directory $directory does not exist." 
+fi 
+
+echo "The exit code for this script run is" $?
+
+#1
+#The directory /notexist doesn't exist. 
+#The exit code for this script run is 0 
+
+#EXPLANATION -- @The test statement  [ -d $directory ] the condition 
+#that the directory exists is not true , (the directory is non-exist
+#-tent.) Thus, we got an exit code of 1. 
+
+#In the latter part of the script , in the "if-statement" , the condition is true. Therefore we recieved an exit code of 0. "The directory does not
+#exist --The statement was true but the directory itself is not there.
+#EXIT CODE MATTERS BEFORE THE "ECHO STATEMENT". 
+
+
+#!/bin/bash 
+
+sudo pacman -S notexist 
+exit 0 
+echo $? 
+
+#The last statement "echo$?" will not run , as we defined the exit code
+#to be 0. It exits and ends the program right then and there. 
+
+
+#OUTPUT OF EXIT CODES# 
+
+#!/bin/bash 
+
+directory=/etc
+
+if [ -d $directory ] 
+then 
+	echo "The directory $directory exists." 
+	exit 0 
+else 
+	echo "The directory $directory does not exist." 
+	exit 1 
+fi 
+
+echo "The exit code for this script run is" $?
+echo "You didn't see that statement." 
+echo "You won't see this one either." 
+
+

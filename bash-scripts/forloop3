@@ -1,0 +1,9 @@
+#!/bin/bash
+
+#tar --used for archive , c-create , z-zip , v-versbose, f-file 	
+
+for file in logfiles/*.log 
+do 
+    tar -czvf $file.tar.gz $file
+done 
+

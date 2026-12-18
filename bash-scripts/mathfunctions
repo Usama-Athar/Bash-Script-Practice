@@ -1,0 +1,18 @@
+#!/bin/bash 
+
+
+#Evaluate Expressions command is --> expr 
+#for example, writing the following 
+# expr 30 + 10 will output 40 
+# expr 30 -10 will output 20 
+# expr 30 / 10 will output 3 
+
+# the "*" in Bash is a wild-card ,as it runs across/against every directory and everything , so it cannot be used for multiplication 
+# so expr 100 \* 4 will give 400 the "\*" will allow you to multiply 
+
+
+
+#let's declare some variables 
+# mynum1=100 
+# expr $mynum1 + 50 will give the output 
+

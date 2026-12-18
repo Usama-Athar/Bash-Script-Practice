@@ -1,0 +1,84 @@
+#!/bin/bash
+
+mynum=200 
+
+if [ $mynum -eq 200 ]
+then
+	echo "The condition is true." 
+fi 
+if [ $mynum -eq 300 ]
+then
+	echo "The variable does not equal 200." 
+fi   
+
+#IF- ELSE STATEMENT,easier way to write an "IF-STATEMENT". 
+
+mynum=200 
+
+if [ $mynum -eq 200 ]
+then
+	echo "The condition is true." 
+else 
+	echo "The variable does not equal 200." 
+fi   
+
+# We will now add an "exclamation mark" before the declaration of variable in the test statement
+# The "!" indicates --> "if the statement is not true 
+# You could also put the check [ $mynum -ne 200 ]which means "not equal" 
+# You could also put the check [ $mynum -gt 200 ]which means "greater than"  
+  
+
+mynum=200 
+
+if [ ! $mynum -eq 200 ]
+then
+	echo "The condition is true." 
+else 
+	echo "The variable does not equal 200." 
+fi   
+
+#Finding a file in a particular directory
+#The notation "-f" means check for a file. 
+#The notation "-d" means chceck for a directory.
+#The command "which" enables you to find if a package is in installed 
+#on your system 
+
+if [ -f ~/myfile ]
+then
+	echo "The file exists." 
+else 
+	echo "The file does not exist." 
+fi 
+
+
+#The command "which" enables you to find if a package is in installed on your system 
+
+command=/usr/bin/htop
+
+if [ -f $command ] 
+then
+	echo "$command is available."	
+else 
+	echo "$command is not available." 
+	echo "Installing the command now." 
+
+	sudo pacman -Syy && sudo pacman -S htop 
+fi 
+
+$command
+
+#The command , "command -v" , checks whether the command is available. The rest of the script is essentially the same
+
+command=/usr/bin/htop
+
+if [ command -v $command ] 
+then
+	echo "$command is available."	
+else 
+	echo "$command is not available." 
+	echo "Installing the command now." 
+
+	sudo pacman -Syy && sudo pacman -S htop 
+fi 
+
+$command

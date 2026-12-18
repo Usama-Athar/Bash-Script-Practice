@@ -1,0 +1,53 @@
+#!/bin/bash 
+
+#Variables must always be defined in "double-quotations" , otherwise it will print out the name of the variables not the represenation of said variable 
+
+#Decleration of the variable 
+
+myname="Silver" 
+myage="30"
+
+echo "Hello my name is $myname." 
+echo "I am $myage years old." 
+
+
+#Another example of variables -- In this example we can define a variable and use it in the entire script.
+
+adjective="awesome" 
+
+echo "Linux is $adjective." 
+echo "I am  $adjective." 
+echo "She is $adjective." 
+
+
+#Sub-Shell 
+
+# A sub-shell allows you to execute a cmd in the background 
+
+files=$(pwd) 
+files=$(ls) 
+
+#Making a varaible that is equal to the output of a command i.e; 
+
+
+
+now=$(date) 
+
+echo "The system time and date is:" 
+echo $now 
+
+#You could just add the date command at the end where echo $now is. 
+#Not really a practical example , we learned how to caputre the output of the command as a variable. 
+
+#Another example 
+
+name=$"Silverfang"
+now=$(date) 
+
+echo "Hello $name" 
+echo "The system time and date is:" 
+echo $now 
+echo "Your username is: $USER" 
+
+#You can create a variable with an upper case but you must make sure to edit it in the entire script (will assume it's an environment within the system, always use lower casse for variable) 
+#There are many pre-defined variables , you can see them by running thecommand env. 
